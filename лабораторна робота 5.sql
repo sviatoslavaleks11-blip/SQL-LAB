@@ -1,16 +1,10 @@
 -- Лабораторна робота 5. SQL JOIN
--- Схема company.
+
 USE company;
 
--- ВАЖЛИВО ПРО СТРУКТУРУ:
--- У раніше підготовленому company.sql таблиці invoice немає,
--- а в orders немає invoice_id. Домашні завдання нижче використовують
--- зв'язок orders.invoice_id -> invoice.invoice_id.
--- Перед виконанням запитів потрібно один раз виконати блок підготовки
--- структури нижче. Якщо у вашій базі invoice вже існує, не запускайте
--- CREATE TABLE invoice повторно; перевірте її поля та зв'язок з orders.
 
--- ПІДГОТОВКА СТРУКТУРИ ДЛЯ ЗАПИТІВ ДОМАШНЬОГО ЗАВДАННЯ:
+
+
 CREATE TABLE IF NOT EXISTS invoice (
   invoice_id INT AUTO_INCREMENT PRIMARY KEY,
   employee_id INT NOT NULL,
@@ -24,17 +18,10 @@ CREATE TABLE IF NOT EXISTS invoice (
     ON UPDATE CASCADE ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
--- Додаємо invoice_id до orders, якщо такого стовпця ще немає.
--- MySQL не підтримує ADD COLUMN IF NOT EXISTS у всіх версіях,
--- тому цю команду виконуйте лише один раз, якщо поля ще немає:
--- ALTER TABLE orders ADD COLUMN invoice_id INT NULL;
--- ALTER TABLE orders
---   ADD CONSTRAINT fk_orders_invoice
---   FOREIGN KEY (invoice_id) REFERENCES invoice(invoice_id)
---   ON UPDATE CASCADE ON DELETE RESTRICT;
 
 
--- 5.1. Список керівників (CEO та Manager)
+
+
 SELECT
   e.employee_id AS `Manager ID`,
   e.last_name AS `Manager Last Name`,
@@ -46,7 +33,7 @@ WHERE e.position IN ('CEO', 'Manager')
 ORDER BY e.last_name, e.first_name;
 
 
--- 5.2. Усі працівники та їхні керівники (SELF JOIN)
+
 SELECT
   CONCAT(e.first_name, ' ', e.last_name) AS `Працівники`,
   e.employee_id AS `Employee ID`,
@@ -64,7 +51,7 @@ LEFT JOIN employee AS m ON e.manager_id = m.employee_id
 ORDER BY e.employee_id;
 
 
--- 5.3. Працівники та назви департаментів (EQUIJOIN)
+
 SELECT
   e.employee_id AS `Employee ID`,
   e.last_name AS `Employee Last Name`,
@@ -89,8 +76,7 @@ INNER JOIN invoice AS i ON e.employee_id = i.employee_id
 ORDER BY i.transaction_moment;
 
 
--- 5.5. NATURAL JOIN.
--- Обидві таблиці мають мати спільне поле employee_id.
+
 SELECT
   employee_id AS `Employee ID`,
   last_name AS `Employee Last Name`,
@@ -170,9 +156,7 @@ WHERE position NOT IN ('Consultant', 'Senior Consultant')
 ORDER BY last_name, first_name;
 
 
--- ДОМАШНЄ ЗАВДАННЯ
 
--- 1. Замовлені товари, інвойс і клієнти; сортування за Orders ID
 SELECT
   o.orders_id AS `Orders ID`,
   p.product_name AS `Product name`,
@@ -213,8 +197,7 @@ WHERE d.department_name = 'Меркурій'
 ORDER BY o.orders_id;
 
 
--- 3. Усі клієнти, клієнти без замовлень і замовлення без клієнтів.
--- FULL OUTER JOIN у MySQL відсутній, тому використано LEFT JOIN + UNION.
+
 SELECT
   c.customer_id AS `Customer ID`,
   c.last_name AS `Last Name`,
