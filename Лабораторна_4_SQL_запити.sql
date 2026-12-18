@@ -12,7 +12,7 @@ SELECT DISTINCT manufacture
 FROM product
 ORDER BY manufacture ASC;
 
--- 3. Коротка інформація про товари виробника DELL
+
 SELECT product_name, manufacture, category, product_type, price
 FROM product
 WHERE manufacture = 'DELL'
