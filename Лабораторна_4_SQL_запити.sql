@@ -46,10 +46,7 @@ WHERE product_type IN ('Laptop', 'Desktop')
     OR product_description LIKE '%1 TB%'
   );
 
--- 7. Покупки неавторизованих клієнтів.
--- У поточній схемі company таблиці invoice немає.
--- Цей запит запрацює після створення таблиці invoice
--- з полями invoice_id та customer_id:
+
 SELECT *
 FROM invoice
 WHERE customer_id IS NULL;
