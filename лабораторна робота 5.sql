@@ -63,7 +63,7 @@ WHERE e.department_id = d.department_id
 ORDER BY e.employee_id;
 
 
--- 5.4. Працівники, які здійснювали продажі (INNER JOIN)
+--  Працівники, які здійснювали продажі 
 SELECT
   e.employee_id AS `Employee ID`,
   e.last_name AS `Employee Last Name`,
@@ -89,7 +89,7 @@ NATURAL JOIN invoice
 ORDER BY transaction_moment;
 
 
--- 5.6. Працівники, продажі та клієнти (JOIN трьох таблиць)
+-- Працівники, продажі та клієнти 
 SELECT
   e.employee_id AS `Employee ID`,
   e.last_name AS `Employee Last Name`,
@@ -106,7 +106,7 @@ LEFT JOIN customer AS c ON i.customer_id = c.customer_id
 ORDER BY i.invoice_id;
 
 
--- 5.7. Продажі працівників неавторизованим клієнтам
+--  Продажі працівників неавторизованим клієнтам
 SELECT
   e.employee_id AS `Employee ID`,
   e.first_name AS `Employee First Name`,
@@ -120,7 +120,7 @@ WHERE i.customer_id IS NULL
 ORDER BY i.invoice_id;
 
 
--- 5.8. Організаційна структура: працівник, керівник і департамент
+--  Організаційна структура: працівник, керівник і департамент
 SELECT
   e.employee_id AS `Employee ID`,
   e.first_name AS `Employee First Name`,
@@ -134,8 +134,7 @@ LEFT JOIN department AS d ON e.department_id = d.department_id
 ORDER BY d.department_name, m.last_name, e.last_name;
 
 
--- 5.9. UNION: працівники, які можуть / не можуть консультувати
--- Приклад класифікації: Consultant та Senior Consultant можуть консультувати.
+
 SELECT
   employee_id,
   first_name,
